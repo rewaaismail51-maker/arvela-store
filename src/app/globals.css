@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-beige: #e8ddd0;
+  --color-cream: #f4efe8;
+  --color-sand: #d5c8b8;
+  --color-espresso: #1e1b18;
+  --color-taupe: #6b5f54;
+  --color-olive: #5c5d3b;
+  --color-terracotta: #8c5a44;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #e8ddd0;
+  color: #1e1b18;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* توحيد ألوان الصور العشوائية لتبدو وكأنها صُوّرت في نفس الاستوديو */
+.arvela-photo {
+  filter: saturate(0.9) contrast(1.03) sepia(0.06);
+}
+
+/* أنيميشن كتابة كلمة Arvela تدريجياً بنعومة بدون مكتبات ثقيلة */
+@keyframes arvela-reveal-text {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.2;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes arvela-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes arvela-slow-zoom {
+  0% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-arvela-reveal {
+  animation: arvela-reveal-text 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.animate-arvela-subtitle {
+  animation: arvela-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+.animate-arvela-zoom {
+  animation: arvela-slow-zoom 3.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* احترام إعدادات المستخدم لتقليل الحركة (Accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  .animate-arvela-reveal,
+  .animate-arvela-subtitle,
+  .animate-arvela-zoom {
+    animation: none;
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+/* تبديل تلقائي للخطوط العربية الفاخرة عند تفعيل الوضع العربي (RTL) */
+html[dir="rtl"] {
+  --font-serif: var(--font-amiri), Georgia, serif;
+  --font-sans: var(--font-ibm-arabic), system-ui, sans-serif;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-ibm-arabic), system-ui, sans-serif;
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] .tracking-\[0\.14em\],
+html[dir="rtl"] .tracking-\[0\.16em\],
+html[dir="rtl"] .tracking-\[0\.18em\],
+html[dir="rtl"] .tracking-\[0\.2em\],
+html[dir="rtl"] .tracking-\[0\.22em\] {
+  letter-spacing: 0 !important;
+}
